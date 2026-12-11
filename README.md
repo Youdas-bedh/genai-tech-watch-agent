@@ -10,7 +10,7 @@ Les flux Hugging Face, OpenAI et arXiv sont réunis, filtrés sur les 48 derniè
 - **Writer Agent** rédige le bulletin en français à partir des informations transmises.
 - **Validator Agent** compare le texte aux descriptions des articles et demande des corrections si nécessaire. Le Writer dispose de deux reprises au maximum.
 
-Les liens du bulletin sont contrôlés par JavaScript par rapport aux sources collectées, ainsi que sa longueur. L'historique ne doit être alimenté qu'après confirmation de Telegram. Les contrôles et les agents réduisent le risque d'erreur, mais ne garantissent pas l'exactitude de toutes les affirmations : le Writer et le Validator travaillent sur les descriptions RSS retenues.
+Les liens du bulletin sont contrôlés par JavaScript par rapport aux sources collectées, ainsi que sa longueur. Après validation, un nœud JavaScript met en forme les actualités en HTML Telegram : titre, date, résumés, intérêt technique, sources et liens cliquables. Les caractères spéciaux sont échappés, les aperçus de liens sont désactivés et un bulletin trop long est refusé avant envoi. L'historique ne doit être alimenté qu'après confirmation de Telegram. Les contrôles et les agents réduisent le risque d'erreur, mais ne garantissent pas l'exactitude de toutes les affirmations : le Writer et le Validator travaillent sur les descriptions RSS retenues.
 
 ```mermaid
 flowchart LR
@@ -27,7 +27,8 @@ flowchart LR
     Verdict -- Non, deux reprises maximum --> Writer
     Verdict -- Échec définitif --> Stop[Arrêt sans envoi]
     Verdict -- Oui --> Controle[Contrôle des liens et longueur]
-    Controle --> Telegram[Telegram]
+    Controle --> Format[Format HTML Telegram]
+    Format --> Telegram[Telegram]
     Telegram --> Historique
     Qwen[Ollama · Qwen 3.5 35B] -. modèle .-> Research
     Qwen -. modèle .-> Writer
