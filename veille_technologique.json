@@ -9,8 +9,8 @@
         "type": "n8n-nodes-base.manualTrigger",
         "typeVersion": 1,
         "position": [
-          0,
-          -160
+          100,
+          100
         ]
       },
       {
@@ -23,8 +23,8 @@
         "type": "n8n-nodes-base.rssFeedRead",
         "typeVersion": 1.2,
         "position": [
-          240,
-          -160
+          320,
+          90
         ]
       },
       {
@@ -36,8 +36,8 @@
         "type": "n8n-nodes-base.merge",
         "typeVersion": 3.2,
         "position": [
-          480,
-          0
+          540,
+          200
         ]
       },
       {
@@ -50,8 +50,8 @@
         "type": "n8n-nodes-base.rssFeedRead",
         "typeVersion": 1.2,
         "position": [
-          240,
-          0
+          320,
+          200
         ]
       },
       {
@@ -64,8 +64,8 @@
         "type": "n8n-nodes-base.rssFeedRead",
         "typeVersion": 1.2,
         "position": [
-          240,
-          160
+          320,
+          310
         ]
       },
       {
@@ -77,8 +77,8 @@
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
         "position": [
-          720,
-          0
+          760,
+          200
         ]
       },
       {
@@ -96,8 +96,8 @@
         "type": "n8n-nodes-base.telegram",
         "typeVersion": 1.2,
         "position": [
-          4560,
-          -160
+          1420,
+          1220
         ],
         "disabled": true
       },
@@ -110,8 +110,8 @@
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
         "position": [
-          960,
-          0
+          980,
+          200
         ]
       },
       {
@@ -141,7 +141,7 @@
         "typeVersion": 1.1,
         "position": [
           1200,
-          0
+          200
         ]
       },
       {
@@ -153,8 +153,8 @@
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
         "position": [
-          2160,
-          0
+          760,
+          380
         ]
       },
       {
@@ -166,8 +166,8 @@
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
         "position": [
-          4080,
-          -160
+          980,
+          1220
         ]
       },
       {
@@ -179,8 +179,8 @@
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
         "position": [
-          4800,
-          -160
+          1640,
+          1220
         ]
       },
       {
@@ -234,8 +234,8 @@
         "type": "n8n-nodes-base.dataTable",
         "typeVersion": 1.1,
         "position": [
-          5040,
-          -160
+          1860,
+          1220
         ]
       },
       {
@@ -254,8 +254,8 @@
         "type": "n8n-nodes-base.scheduleTrigger",
         "typeVersion": 1.3,
         "position": [
-          0,
-          160
+          100,
+          290
         ]
       },
       {
@@ -264,8 +264,8 @@
         "type": "@n8n/n8n-nodes-langchain.agent",
         "typeVersion": 3.1,
         "position": [
-          2400,
-          0
+          760,
+          680
         ],
         "parameters": {
           "promptType": "define",
@@ -282,8 +282,8 @@
         "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
         "typeVersion": 1,
         "position": [
-          2400,
-          240
+          720,
+          870
         ],
         "parameters": {
           "options": {
@@ -300,8 +300,8 @@
         "type": "@n8n/n8n-nodes-langchain.toolThink",
         "typeVersion": 1.1,
         "position": [
-          2520,
-          240
+          860,
+          870
         ],
         "parameters": {
           "description": "Use this tool to reason through the task without obtaining or changing external information."
@@ -313,8 +313,8 @@
         "type": "@n8n/n8n-nodes-langchain.agent",
         "typeVersion": 3.1,
         "position": [
-          2880,
-          0
+          1200,
+          680
         ],
         "parameters": {
           "promptType": "define",
@@ -331,8 +331,8 @@
         "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
         "typeVersion": 1,
         "position": [
-          2880,
-          240
+          1170,
+          870
         ],
         "parameters": {
           "options": {
@@ -349,8 +349,8 @@
         "type": "@n8n/n8n-nodes-langchain.toolThink",
         "typeVersion": 1.1,
         "position": [
-          3000,
-          240
+          1310,
+          870
         ],
         "parameters": {
           "description": "Use this tool to reason through the task without obtaining or changing external information."
@@ -362,8 +362,8 @@
         "type": "@n8n/n8n-nodes-langchain.agent",
         "typeVersion": 3.1,
         "position": [
-          3120,
-          0
+          1600,
+          680
         ],
         "parameters": {
           "promptType": "define",
@@ -380,8 +380,8 @@
         "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
         "typeVersion": 1,
         "position": [
-          3120,
-          240
+          1570,
+          870
         ],
         "parameters": {
           "options": {
@@ -398,8 +398,8 @@
         "type": "@n8n/n8n-nodes-langchain.toolThink",
         "typeVersion": 1.1,
         "position": [
-          3240,
-          240
+          1710,
+          870
         ],
         "parameters": {
           "description": "Use this tool to reason through the task without obtaining or changing external information."
@@ -411,8 +411,8 @@
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
         "position": [
-          2640,
-          0
+          980,
+          680
         ],
         "parameters": {
           "jsCode": "let output = $json.output;\nif (typeof output === 'string') { try { output=JSON.parse(output.trim().replace(/^```(?:json)?\\s*/i,'').replace(/\\s*```$/,'')); } catch { throw new Error('Sélection Research invalide'); } }\nconst all = $('Assembler articles').first().json.articles;\nif (!Array.isArray(output?.links) || output.links.length < 1 || output.links.length > Math.min(5, all.length) || new Set(output.links).size !== output.links.length) throw new Error('Sélection Research invalide : liens manquants ou répétés');\nconst sources = output.links.map(link => all.find(a => a.link === link));\nif (sources.some(x => !x)) throw new Error('Lien Research absent des sources');\nreturn [{json:{sources,feedback:''}}];",
@@ -425,8 +425,8 @@
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
         "position": [
-          3360,
-          0
+          1820,
+          680
         ],
         "parameters": {
           "jsCode": "let result = $json.output;\nif (typeof result === 'string') { try { result=JSON.parse(result.trim().replace(/^```(?:json)?\\s*/i,'').replace(/\\s*```$/,'')); } catch { result={approved:false,feedback:'Verdict non valide : reverifier les affirmations et retourner un JSON valide.'}; } }\nlet approved = result?.approved === true;\nlet feedback = typeof result?.feedback === 'string' ? result.feedback : (Array.isArray(result?.feedback) ? JSON.stringify(result.feedback).slice(0,6000) : 'Verifier chaque affirmation contre sa source.');\nconst text = String($('Writer Agent').first(0,$runIndex).json.output || '');\nconst sources = $('Sources controlees').first().json.sources;\nconst links = [...new Set((text.match(/https?:\\/\\/[^\\s<>()\\[\\]]+/g) || []).map(x => x.replace(/[.,;:!?]+$/, '')))];\nif (!text.trim() || text.length > 2700 || links.length !== sources.length || links.some(url => !sources.some(s => s.link === url))) {\n approved=false;\n feedback += ' Le bulletin doit faire moins de 2700 caracteres et inclure exactement tous les liens des sources, sans autre URL.';\n}\nreturn [{json:{approved,feedback,text,sources,attempt:$runIndex}}];",
@@ -439,8 +439,8 @@
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
         "position": [
-          3840,
-          -160
+          760,
+          1220
         ],
         "parameters": {
           "jsCode": "return [{json:{text:$json.text}}];",
@@ -453,8 +453,8 @@
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
         "position": [
-          3840,
-          240
+          2260,
+          870
         ],
         "parameters": {
           "jsCode": "return [{json:{status:\"rejected\",reason:$json.feedback,attempts:$json.attempt+1}}];",
@@ -467,8 +467,8 @@
         "type": "n8n-nodes-base.if",
         "typeVersion": 2.2,
         "position": [
-          3600,
-          0
+          2040,
+          680
         ],
         "parameters": {
           "options": {},
@@ -501,8 +501,8 @@
         "type": "n8n-nodes-base.if",
         "typeVersion": 2.2,
         "position": [
-          3600,
-          240
+          2040,
+          870
         ],
         "parameters": {
           "options": {},
@@ -535,8 +535,8 @@
         "type": "n8n-nodes-base.httpRequestTool",
         "typeVersion": 4.5,
         "position": [
-          2400,
-          400
+          1000,
+          870
         ],
         "parameters": {
           "url": "={{ ((articles, i) => { const a=articles[Number(i)]; const link=a?.link || \"\"; if (!/^https:\\/\\/(arxiv\\.org|openai\\.com|huggingface\\.co)\\//i.test(link)) return \"\"; if (/^https:\\/\\/openai\\.com\\//i.test(link)) { const parts=link.split(\"?\"); const path=parts[0].endsWith(\"/\") ? parts[0] : parts[0]+\"/\"; return path+(parts.length>1 ? \"?\"+parts.slice(1).join(\"?\") : \"\"); } return link; })($(\"Assembler articles\").first().json.articles, $fromAI(\"source_index\", \"Indice zero-base de la source RSS a consulter\", \"number\")) }}",
@@ -564,8 +564,8 @@
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
         "position": [
-          4320,
-          -160
+          1200,
+          1220
         ],
         "parameters": {
           "mode": "runOnceForAllItems",
@@ -578,8 +578,8 @@
         "type": "n8n-nodes-base.httpRequest",
         "typeVersion": 4.2,
         "position": [
-          1440,
-          0
+          1420,
+          380
         ],
         "parameters": {
           "url": "={{ ((link) => { if (!/^https:\\/\\/(huggingface\\.co|openai\\.com|arxiv\\.org)\\//i.test(link)) return \"\"; if (/^https:\\/\\/openai\\.com\\//i.test(link)) { const p=link.split(\"?\"); return (p[0].endsWith(\"/\")?p[0]:p[0]+\"/\")+(p.length>1?\"?\"+p.slice(1).join(\"?\"):\"\"); } return link; })($json.link) }}",
@@ -607,8 +607,8 @@
         "type": "n8n-nodes-base.html",
         "typeVersion": 1.2,
         "position": [
-          1680,
-          0
+          1200,
+          380
         ],
         "parameters": {
           "operation": "extractHtmlContent",
@@ -638,8 +638,8 @@
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
         "position": [
-          1920,
-          0
+          980,
+          380
         ],
         "parameters": {
           "mode": "runOnceForEachItem",
@@ -652,12 +652,60 @@
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
         "position": [
-          1320,
-          -180
+          1420,
+          200
         ],
         "parameters": {
           "jsCode": "const counts = {};\nconst kept = [];\nfor (const [index, item] of $input.all().entries()) {\n const source = item.json.source;\n if ((counts[source] || 0) >= 5) continue;\n counts[source] = (counts[source] || 0) + 1;\n kept.push({json:item.json, pairedItem:{item:index}});\n if (kept.length === 15) break;\n}\nreturn kept;",
           "mode": "runOnceForAllItems"
+        }
+      },
+      {
+        "id": "ac434f27-e293-416f-b088-ebd81550873a",
+        "name": "Zone collecte",
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "content": "## 01 · Collecte et préparation des données",
+          "width": 2450,
+          "height": 500,
+          "color": 5
+        }
+      },
+      {
+        "id": "891b74d7-ab1d-45f7-ba2e-39938431fc1b",
+        "name": "Zone agents",
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1,
+        "position": [
+          0,
+          540
+        ],
+        "parameters": {
+          "content": "## 02 · Architecture multi-agents",
+          "width": 2450,
+          "height": 500,
+          "color": 4
+        }
+      },
+      {
+        "id": "c1c69453-19b3-4250-a3b0-c8e851ea740b",
+        "name": "Zone diffusion",
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1,
+        "position": [
+          0,
+          1080
+        ],
+        "parameters": {
+          "content": "## 03 · Validation et diffusion Telegram",
+          "width": 2450,
+          "height": 300,
+          "color": 6
         }
       }
     ],
