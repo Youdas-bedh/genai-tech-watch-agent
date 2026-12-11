@@ -4,13 +4,13 @@ Veille sur l'intelligence artificielle construite dans n8n. Trois agents, alimen
 
 ## Fonctionnement
 
-Les flux Hugging Face, OpenAI et arXiv sont réunis, filtrés sur les 48 dernières heures et dédupliqués. Une table n8n écarte les liens déjà diffusés.
+Les flux Hugging Face, OpenAI et arXiv sont réunis, filtrés sur les 48 dernières heures et dédupliqués. Une table n8n écarte les liens déjà diffusés avant la limite de cinq articles par source. Pour les articles restants, le workflow récupère un extrait de la publication sur les domaines autorisés ; si la lecture échoue, il utilise la description RSS disponible.
 
 - **Research Agent** sélectionne les actualités et peut consulter une source officielle à l'aide d'un outil HTTP limité aux domaines autorisés.
 - **Writer Agent** rédige le bulletin en français à partir des informations transmises.
-- **Validator Agent** compare le texte aux descriptions des articles et demande des corrections si nécessaire. Le Writer dispose de deux reprises au maximum.
+- **Validator Agent** compare le texte aux extraits ou descriptions des articles et demande des corrections si nécessaire. Le Writer dispose de deux reprises au maximum.
 
-Les liens du bulletin sont contrôlés par JavaScript par rapport aux sources collectées, ainsi que sa longueur. Après validation, un nœud JavaScript met en forme les actualités en HTML Telegram : titre, date, résumés, intérêt technique, sources et liens cliquables. Les caractères spéciaux sont échappés, les aperçus de liens sont désactivés et un bulletin trop long est refusé avant envoi. L'historique ne doit être alimenté qu'après confirmation de Telegram. Les contrôles et les agents réduisent le risque d'erreur, mais ne garantissent pas l'exactitude de toutes les affirmations : le Writer et le Validator travaillent sur les descriptions RSS retenues.
+Les liens du bulletin sont contrôlés par JavaScript par rapport aux sources collectées, ainsi que sa longueur. Après validation, un nœud JavaScript met en forme les actualités en HTML Telegram : titre, date, résumés, intérêt technique, sources et liens cliquables. Les caractères spéciaux sont échappés, les aperçus de liens sont désactivés et un bulletin trop long est refusé avant envoi. L'historique ne doit être alimenté qu'après confirmation de Telegram. Les contrôles et les agents réduisent le risque d'erreur, mais ne garantissent pas l'exactitude de toutes les affirmations : le Writer et le Validator travaillent sur des extraits bornés ou des descriptions RSS, qui ne remplacent pas une lecture complète.
 
 ```mermaid
 flowchart LR
@@ -19,7 +19,9 @@ flowchart LR
     AX[arXiv RSS] --> Collecte
     Collecte --> Filtre[48 heures et dédoublonnage]
     Filtre --> Historique[(Historique n8n)]
-    Historique --> Research[Research Agent]
+    Historique --> Limite[Limite par source]
+    Limite --> Extraits[Lecture des publications]
+    Extraits --> Research[Research Agent]
     Research --> Sources[Contrôle des sources]
     Sources --> Writer[Writer Agent]
     Writer --> Validator[Validator Agent]
@@ -53,7 +55,7 @@ L'export est volontairement inactif, dépourvu de credentials et de données ép
 
 La collecte RSS réelle, la collaboration des trois agents, la détection d'une erreur factuelle introduite volontairement, la transmission de critiques et la correction ont été testées. La vérification déterministe des liens et de la longueur a également été exercée. Un bulletin de démonstration contenant deux articles réels a été accepté par Telegram et l'exécution manuelle n'a pas modifié l'historique. Une lecture du bulletin a cependant révélé des formulations trop affirmatives malgré le Validator. Les prompts ont été renforcés après ce test ; une nouvelle vérification a encore relevé une extrapolation possible. La planification reste inactive.
 
-Le modèle peut manquer une erreur factuelle. Les sources HTTP éventuellement consultées par Research servent à son analyse ; les contrôles de rédaction et de validation portent sur les descriptions RSS conservées. Les flux peuvent ne pas fournir assez d'articles récents pour constituer cinq actualités.
+Le modèle peut manquer une erreur factuelle. Les agents reçoivent un extrait limité de chaque publication ou, en cas d'échec de lecture, la description RSS. Une information hors de cet extrait peut manquer de contexte. Les flux peuvent ne pas fournir assez d'articles récents pour constituer cinq actualités.
 
 ## Captures
 
