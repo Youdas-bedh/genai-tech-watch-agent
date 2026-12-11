@@ -110,9 +110,19 @@ Si le bulletin n'est pas validé, sa diffusion est annulée.
 
 ## Workflow n8n
 
-<!-- Ajouter la capture réelle du workflow ici :
-![Workflow n8n](screenshots/veille-workflow.png)
--->
+Les vues ci-dessous proviennent d’une exécution de test réalisée avant la réorganisation du canvas. Sur cette exécution, le nœud Telegram était désactivé.
+
+**Collecte et préparation des sources**
+
+![Collecte RSS, préparation des articles et Research Agent](screenshots/workflow-collecte.png)
+
+**Rédaction, validation et boucle de correction**
+
+![Writer Agent, Validator Agent et boucle de correction](screenshots/workflow-agents-validation.png)
+
+**Contrôle et préparation de la diffusion**
+
+![Validation du bulletin et nœud Telegram désactivé lors du test](screenshots/workflow-diffusion-test.png)
 
 Le workflow est organisé autour de trois étapes :
 
