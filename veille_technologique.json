@@ -240,13 +240,13 @@
             "interval": [
               {
                 "triggerAtHour": 17,
-                "triggerAtMinute": 15
+                "triggerAtMinute": 24
               }
             ]
           }
         },
         "id": "ff90810c-4008-4b8d-a8f8-178193700365",
-        "name": "Chaque jour 17h15",
+        "name": "Chaque jour 17h24",
         "type": "n8n-nodes-base.scheduleTrigger",
         "typeVersion": 1.3,
         "position": [
@@ -687,27 +687,6 @@
           ]
         ]
       },
-      "Chaque jour 17h15": {
-        "main": [
-          [
-            {
-              "node": "Hugging_face",
-              "type": "main",
-              "index": 0
-            },
-            {
-              "node": "openai",
-              "type": "main",
-              "index": 0
-            },
-            {
-              "node": "arxiv",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
       "Ollama Research Agent": {
         "ai_languageModel": [
           [
@@ -893,6 +872,27 @@
             {
               "node": "Research Agent",
               "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Chaque jour 17h24": {
+        "main": [
+          [
+            {
+              "node": "Hugging_face",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "openai",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "arxiv",
+              "type": "main",
               "index": 0
             }
           ]

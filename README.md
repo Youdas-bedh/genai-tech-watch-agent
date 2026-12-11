@@ -1,13 +1,64 @@
 # AI News Watch
 
-Workflow n8n de veille IA. Il collecte les flux RSS Hugging Face, OpenAI et arXiv, filtre les articles recents et utilise Qwen via Ollama pour preparer un briefing francais.
+Veille sur l'intelligence artificielle construite dans n8n. Trois agents, alimentés par Qwen 3.5 35B via Ollama, sélectionnent les articles issus de flux RSS, rédigent un bulletin en français et examinent sa fidélité aux sources avant diffusion sur Telegram.
 
-## Etat du projet
+## Fonctionnement
 
-La collecte et la generation ont ete testees. Le controle des liens et la structure d historique sont en cours de validation. Aucun envoi Telegram de bout en bout n est revendique.
+Les flux Hugging Face, OpenAI et arXiv sont réunis, filtrés sur les 48 dernières heures et dédupliqués. Une table n8n écarte les liens déjà diffusés.
 
-## Configuration
+- **Research Agent** sélectionne les actualités et peut consulter une source officielle à l'aide d'un outil HTTP limité aux domaines autorisés.
+- **Writer Agent** rédige le bulletin en français à partir des informations transmises.
+- **Validator Agent** compare le texte aux descriptions des articles et demande des corrections si nécessaire. Le Writer dispose de deux reprises au maximum.
 
-Importer le workflow dans n8n, configurer le credential Ollama et le credential Telegram, renseigner le Chat ID et reconfigurer la table d historique. Ne pas ajouter de credentials ou de donnees personnelles a Git.
+Les liens du bulletin sont contrôlés par JavaScript par rapport aux sources collectées, ainsi que sa longueur. L'historique ne doit être alimenté qu'après confirmation de Telegram. Les contrôles et les agents réduisent le risque d'erreur, mais ne garantissent pas l'exactitude de toutes les affirmations : le Writer et le Validator travaillent sur les descriptions RSS retenues.
 
-La planification est configuree a 17 h 24, fuseau Europe/Paris. Le workflow est inactif et le noeud Telegram desactive dans cet export. Les resumes doivent etre verifies a partir des sources avant diffusion.
+```mermaid
+flowchart LR
+    HF[Hugging Face RSS] --> Collecte[Collecte et fusion]
+    OA[OpenAI RSS] --> Collecte
+    AX[arXiv RSS] --> Collecte
+    Collecte --> Filtre[48 heures et dédoublonnage]
+    Filtre --> Historique[(Historique n8n)]
+    Historique --> Research[Research Agent]
+    Research --> Sources[Contrôle des sources]
+    Sources --> Writer[Writer Agent]
+    Writer --> Validator[Validator Agent]
+    Validator --> Verdict{Bulletin valide ?}
+    Verdict -- Non, deux reprises maximum --> Writer
+    Verdict -- Échec définitif --> Stop[Arrêt sans envoi]
+    Verdict -- Oui --> Controle[Contrôle des liens et longueur]
+    Controle --> Telegram[Telegram]
+    Telegram --> Historique
+    Qwen[Ollama · Qwen 3.5 35B] -. modèle .-> Research
+    Qwen -. modèle .-> Writer
+    Qwen -. modèle .-> Validator
+    HTTP[Lecture HTTP de sources autorisées] -. outil .-> Research
+    Think[Outil Think] -. outil .-> Research
+    Think -. outil .-> Writer
+    Think -. outil .-> Validator
+```
+
+## Installation
+
+1. Installer n8n et Ollama, puis disposer du modèle `qwen3.5:35b`.
+2. Importer `veille_technologique.json` dans n8n.
+3. Associer le credential Ollama à chacun des trois modèles et le credential Telegram au nœud d'envoi. Renseigner le Chat ID directement dans n8n.
+4. Créer une table d'historique n8n adaptée aux champs du workflow et sélectionner cette table dans les deux nœuds Data Table.
+5. Vérifier les flux, les credentials et les associations, puis effectuer un test manuel avant activation de la planification.
+
+L'export est volontairement inactif, dépourvu de credentials et de données épinglées ; le nœud Telegram est désactivé. Il faut configurer les valeurs et réactiver ce nœud avant un test d'envoi. La planification du workflow est réglée à 17 h 24, fuseau `Europe/Paris`.
+
+## Tests et limites
+
+La collecte RSS réelle, la collaboration des trois agents, la détection d'une erreur factuelle introduite volontairement, la transmission de critiques et la correction ont été testées. La vérification déterministe des liens et de la longueur a également été exercée. L'envoi Telegram complet avec cette version multi-agents reste à valider ; la planification reste inactive jusqu'à cette validation.
+
+Le modèle peut manquer une erreur factuelle. Les sources HTTP éventuellement consultées par Research servent à son analyse ; les contrôles de rédaction et de validation portent sur les descriptions RSS conservées. Les flux peuvent ne pas fournir assez d'articles récents pour constituer cinq actualités.
+
+## Captures
+
+Les captures du workflow et d'un bulletin reçu seront ajoutées après validation et masquage des informations personnelles.
+
+## Contenu
+
+- `veille_technologique.json` : export importable du workflow, sans secrets.
+- `.gitignore` : exclusion des configurations locales et secrets.
