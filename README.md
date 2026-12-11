@@ -126,11 +126,21 @@ Les contrôles JavaScript complètent le travail des agents en vérifiant les li
 
 Le bulletin est généré au format HTML et diffusé sur Telegram, avec une présentation adaptée à la lecture sur mobile.
 
-<!-- Ajouter la capture Telegram ici :
+Le bulletin de démonstration reçu sur Telegram est présenté en trois captures :
+
 <p align="center">
-  <img src="screenshots/veille-telegram.png" width="450" alt="Bulletin généré sur Telegram">
+  <img src="screenshots/bulletin-01.png" width="450" alt="Début du bulletin Telegram : actualités 1 et 2">
 </p>
--->
+
+<details>
+<summary>Voir la suite du bulletin</summary>
+
+<p align="center">
+  <img src="screenshots/bulletin-02.png" width="450" alt="Suite du bulletin Telegram : actualités 3 et 4">
+  <img src="screenshots/bulletin-03.png" width="450" alt="Fin du bulletin Telegram : actualité 5">
+</p>
+
+</details>
 
 ### Extrait d'un bulletin généré le 11 décembre 2026
 
@@ -254,6 +264,7 @@ Le Validator Agent a détecté cette contradiction, transmis ses remarques au Wr
 genai-tech-watch-agent/
 ├── README.md
 ├── veille_technologique.json
+├── screenshots/
 └── .gitignore
 ```
 
