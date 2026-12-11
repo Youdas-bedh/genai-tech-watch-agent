@@ -50,7 +50,7 @@ L'export est volontairement inactif, dépourvu de credentials et de données ép
 
 ## Tests et limites
 
-La collecte RSS réelle, la collaboration des trois agents, la détection d'une erreur factuelle introduite volontairement, la transmission de critiques et la correction ont été testées. La vérification déterministe des liens et de la longueur a également été exercée. L'envoi Telegram complet avec cette version multi-agents reste à valider ; la planification reste inactive jusqu'à cette validation.
+La collecte RSS réelle, la collaboration des trois agents, la détection d'une erreur factuelle introduite volontairement, la transmission de critiques et la correction ont été testées. La vérification déterministe des liens et de la longueur a également été exercée. Un bulletin de démonstration contenant deux articles réels a été accepté par Telegram et l'exécution manuelle n'a pas modifié l'historique. Une lecture du bulletin a cependant révélé des formulations trop affirmatives malgré le Validator. Les prompts ont été renforcés après ce test ; une nouvelle vérification a encore relevé une extrapolation possible. La planification reste inactive.
 
 Le modèle peut manquer une erreur factuelle. Les sources HTTP éventuellement consultées par Research servent à son analyse ; les contrôles de rédaction et de validation portent sur les descriptions RSS conservées. Les flux peuvent ne pas fournir assez d'articles récents pour constituer cinq actualités.
 
